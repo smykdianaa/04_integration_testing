@@ -91,7 +91,7 @@ assert not export_path.exists()
 
 ### Вставлені рисунки (скріншоти)
 
-фото ![.фото](фото1.png)
+фото ![alt text](image.png)
 
 ---
 

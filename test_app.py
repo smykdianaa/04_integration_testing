@@ -95,3 +95,22 @@ def test_create_two_tasks_order_in_db(resources):
         "Перше завдання",
         "Друге завдання",
     ]
+
+
+def test_delete_task_removes_from_db_and_json(resources):
+    client, db_path, export_path = resources
+
+    first = client.post("/tasks", json={"title": "Перше завдання"}).get_json()
+    second = client.post("/tasks", json={"title": "Друге завдання"}).get_json()
+
+    response = client.delete(f"/tasks/{first['id']}")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"deleted_id": first["id"]}
+
+    with sqlite3.connect(db_path) as connection:
+        rows = connection.execute("SELECT id, title FROM tasks ORDER BY id ASC").fetchall()
+    assert rows == [(second["id"], "Друге завдання")]
+
+    exported = json.loads(export_path.read_text(encoding="utf-8"))
+    assert exported == [{"id": second["id"], "title": "Друге завдання"}]
