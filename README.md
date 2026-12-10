@@ -1,3 +1,4 @@
+[![codecov](https://codecov.io/github/smykdianaa/04_integration_testing/graph/badge.svg?token=DBT0JBYGC6)](https://codecov.io/github/smykdianaa/04_integration_testing)
 [![Custom Multi-Job Workflow](https://github.com/smykdianaa/04_integration_testing/actions/workflows/extra-checks.yml/badge.svg)](https://github.com/smykdianaa/04_integration_testing/actions/workflows/extra-checks.yml)
 # Звіт до роботи
 
