@@ -1,4 +1,4 @@
-
+[![Custom Multi-Job Workflow](https://github.com/smykdianaa/04_integration_testing/actions/workflows/extra-checks.yml/badge.svg)](https://github.com/smykdianaa/04_integration_testing/actions/workflows/extra-checks.yml)
 # Звіт до роботи
 
 **Тема:** Інтеграційне тестування вебзастосунку на Flask з використанням SQLite та експортом у JSON (`04_integration_testing`).
