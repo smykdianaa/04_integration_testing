@@ -49,3 +49,11 @@ jobs:
     - name: Test with pytest
       run: |
         pytest
+    - name: Generate Coverage Report
+      run: |
+        PYTHONPATH=. coverage run -m pytest
+        coverage xml
+    - name: Upload Coverage to Codecov
+      uses: codecov/codecov-action@v5
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
