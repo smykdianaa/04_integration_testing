@@ -8,6 +8,14 @@ on:
     branches: [ "master" ]
   pull_request:
     branches: [ "master" ]
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "Мітка ручного запуску"
+        required: false
+        default: "manual_run"
+  schedule:
+    - cron: "30 14 * * 3"
 
 permissions:
   contents: read
