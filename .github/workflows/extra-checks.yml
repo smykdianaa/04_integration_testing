@@ -1,8 +1,12 @@
-
 name: Custom Multi-Job Workflow
 
 on:
   workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Середовище (вкажіть 'skip-extra' щоб пропустити додатковий крок)"
+        required: false
+        default: "staging"
   push:
     branches: [ "master" ]
 
@@ -16,9 +20,14 @@ jobs:
         run: |
           echo "Checking files in 04_integration_testing..."
           ls -la
+      - name: Conditional step based on input
+        if: github.event.inputs.target_env != 'skip-extra'
+        run: |
+          echo "Running extra check for environment: ${{ github.event.inputs.target_env }}"
   run_custom_task:
     name: Run custom verification job
     needs: check_project_files
+    if: github.event.inputs.target_env != 'skip-extra'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
